@@ -1,0 +1,28 @@
+# Step Configuration
+
+Ramses-Fusion allows for deep automation through YAML-based configurations stored at the **Pipeline Step** level.
+
+## The Config Wizard
+
+Instead of writing YAML by hand, you can use the **Fusion Render Wizard**:
+1. Open **Step Configuration** from the main panel.
+2. Click **Fusion Render Wizard...**.
+3. In Fusion, configure a **Saver** node exactly how you want it (Format, Compression, etc.).
+4. Select the Saver node and press **Ctrl+C**.
+5. Paste the text into the wizard. The parser specifically looks for the `Inputs = { ... }` block in the clipboard data.
+6. Click **Generate Config**.
+
+The wizard uses a robust Lua tokenizer to extract values. It even handles nested Fusion types like `FuID { "..." }` and `Number { Value = ... }`, converting them into simple YAML properties.
+
+## YAML Key Features
+
+### Image Sequences vs. Movies
+If `image_sequence` is set to `true`:
+- The plugin automatically creates a subfolder named after the file (e.g., `Shot_v001/`).
+- The render is saved inside this folder to keep the root directory clean.
+- This is automatically suggested by the Wizard for formats like **EXR**, **DPX**, or **PNG**.
+
+### Automated Property Flattening
+The wizard flattens complex Fusion input IDs into simple keys. For example, if you paste a QuickTime saver, it extracts:
+`QuickTimeMovies.Compression: Apple ProRes 422_apcn`
+instead of requiring the user to know the internal attribute string.

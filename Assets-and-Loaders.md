@@ -1,0 +1,31 @@
+# Assets and Loaders
+
+Managing external media (renders, textures, caches) is a core part of the Ramses-Fusion pipeline. The plugin provides tools to ensure that assets are imported correctly, named logically, and easy to update.
+
+## Importing Assets
+
+When you use the **Import Published** button:
+1.  **Selective Import:** You can select one or more files from your project's publish directories.
+2.  **Smart Placement:** The plugin identifies your currently selected tool in the Fusion Flow and places the new Loaders directly below it. If multiple files are imported, they are staggered horizontally for better organization.
+3.  **Automatic Naming:** Loaders are automatically renamed using the pattern `[ItemName]_[StepName]`. 
+    - *Example:* If you import a render from the `Animation` step for shot `SH010`, the node will be named `SH010_Animation`.
+    - *Safety:* If a node with that name already exists, the plugin appends a numeric suffix (e.g., `SH010_Animation_1`).
+4.  **Timeline Alignment:** The `Global In` time of the Loader is automatically set to your project's **Comp Start Frame** (defined in Plugin Settings).
+
+## Replacing and Updating
+
+The **Replace Loader** tool allows you to swap the content of an existing Loader while preserving its position and connections in the flow.
+
+- **How to use:** Select a Loader node and click **Replace Loader**. Select the new file, and the node's `Clip` path will be updated.
+- **Naming Logic:** If the node still has a generic name (like `Loader1`), the plugin will automatically rename it to match the new asset's identity.
+
+## Versioning and the "Retrieve" Tool
+
+The **Version History / Restore** button is your time machine for the current composition.
+- It scans the working directory for all versions of your current file.
+- It displays a list showing the filename and the **Artist Comment** extracted from the file's metadata.
+- Selecting a version will close your current composition and open the selected iteration.
+
+## Best Practices
+- **Stay Connected:** Always keep your Loaders organized. Use the **Replace** tool instead of deleting and re-importing to keep your flow tidy.
+- **Check Metadata:** Use the "Add Note" feature when saving so that when you (or a lead) use the **Retrieve** tool later, the version history is easy to understand.
