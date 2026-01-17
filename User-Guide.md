@@ -23,7 +23,7 @@ The plugin interface is divided into five logical sections:
 - **Version History / Restore:** Browse previous versions and roll back if needed.
 
 ### 4. Review & Publish
-- **Create Preview:** Generates a movie file (usually ProRes 422) for supervisor review.
+- **Create Preview:** Generates a movie file (usually ProRes 422) for supervisor review. The format can be customized via Step Configuration.
 - **Update / Publish:** The final step. This increments your version, renders the final master output, and saves a backup of your `.comp` file to the publish directory.
 
 ### 5. Settings & Info

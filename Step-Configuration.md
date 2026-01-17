@@ -20,6 +20,7 @@ The wizard uses a robust Lua tokenizer to extract values. It even handles nested
 If `image_sequence` is set to `true`:
 - The plugin automatically creates a subfolder named after the file (e.g., `Shot_v001/`).
 - The render is saved inside this folder to keep the root directory clean.
+- **Frame Padding:** Filenames are automatically padded with zeroes (e.g., `Shot_v001.0001.exr`). The padding length is calculated based on the total frame range (minimum 4 digits).
 - This is automatically suggested by the Wizard for formats like **EXR**, **DPX**, or **PNG**.
 
 ### Automated Property Flattening
