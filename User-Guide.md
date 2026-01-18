@@ -30,7 +30,10 @@ The plugin interface is divided into five logical sections:
 ### 3. Saving & Iteration
 - **Save:** Overwrites your current version.
 - **Incremental Save:** Saves a new version (e.g., `v001` -> `v002`).
-- **Add Note:** Attach a descriptive comment to your current version in the Ramses database.
+- **Add Note:** Attach a descriptive comment to your current version in the Ramses database. These notes are visible to production and appear in the Version History list.
+
+![Add Note Dialog](images/add_note_dialog.png)
+
 - **Version History / Restore:** Browse previous versions and roll back if needed.
 
 ### 4. Review & Publish
@@ -39,6 +42,9 @@ The plugin interface is divided into five logical sections:
   1. **Final Master Render:** The plugin automatically enables the `_FINAL` anchor, renders the output to the project's export folder, and verifies the file integrity.
   2. **Composition Backup:** Only if the render is successful, the plugin saves a timestamped backup of your current `.comp` file into the Step's `_published` folder.
   3. **Database Update:** Increments the version in Ramses and updates the status (e.g., to "Done").
+
+> [!TIP]
+> **Comment Propagation:** Any comment you add during an **Update / Publish** or **Status Change** is now correctly attached to the new version in the database, ensuring your feedback is always part of the shot history.
 
 > [!IMPORTANT]
 > **Transactional Safety:** If the render fails or the output file is invalid, the plugin will **abort** the publish process. No files will be moved, and the database will not be updated. This ensures the "Published" state always reflects a successful render.

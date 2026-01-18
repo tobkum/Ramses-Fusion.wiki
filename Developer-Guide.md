@@ -35,7 +35,17 @@ To ensure robustness, almost all UI event handlers are wrapped with the `@requir
 - **Behavior:** If the connection is lost, it automatically attempts a silent reconnect. If that fails, it shows a "Connection Lost" error and prevents the action from proceeding.
 - **Benefits:** This eliminated over 200 lines of repetitive check-and-return logic throughout `Ramses-Fusion.py`.
 
-### Threading and Latency
+## Architectural Decisions
+
+### Monkey-Patching Strategy
+Located at the top of `lib/fusion_host.py`, the monkey-patching block is used to fix upstream bugs in the `ramses` library. This is preferred over shipping a modified version of the library as it makes updates easier to track. 
+- **Targeted fixes:** Character limits, case-sensitivity, and threading behavior.
+- **Implementation:** Replaces static methods and private class attributes using standard Python attribute assignment.
+
+### Synchronous File Operations
+While the Ramses API supports background threading for file copies, Ramses-Fusion **disables** this. In a high-stakes publish environment, it is critical that the plugin waits for the file to be fully written and verified before updating the database status. Synchronous operations prevent "Ghost Publishes" where the status changes but the file is still being moved.
+
+## Threading and Latency
 High-latency network calls (like fetching statuses for 100+ shots) are wrapped in `concurrent.futures.ThreadPoolExecutor`.
 - The UI uses a "Header Refresh" logic that gates database queries based on the `currentFilePath`.
 

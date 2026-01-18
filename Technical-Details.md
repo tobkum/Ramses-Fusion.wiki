@@ -19,6 +19,26 @@ The plugin ensures that every composition "knows" where it belongs. It embeds Ra
 
 This metadata is checked against the active Ramses Client project every time the UI refreshes. If the UUIDs don't match, the panel displays a **PROJECT MISMATCH** warning.
 
+## Ramses API Monkey-Patching
+
+To resolve critical limitations in the core Ramses Python library without modifying third-party files, the plugin applies several "monkey-patches" to the `ramses` module during initialization in `fusion_host.py`.
+
+### 1. Expanded Character Limits
+- **The Issue:** The original Ramses spec enforced a 10-character limit on project names, shot codes, and step names.
+- **The Fix:** The plugin expands this limit to **256 characters**, allowing for more descriptive naming conventions common in complex productions.
+
+### 2. Case-Insensitive Path Matching
+- **The Issue:** Windows file systems are case-insensitive, but the default Ramses library performed case-sensitive string comparisons, leading to "Version Not Found" errors if paths had mixed casing.
+- **The Fix:** `RamFileManager` methods (like `getLatestVersionFilePath`) are patched to use `.lower()` for all identity comparisons.
+
+### 3. Metadata Preservation
+- **The Issue:** By default, Ramses would auto-delete metadata entries if the corresponding file was temporarily missing (e.g., during a network hiccup or a rename operation).
+- **The Fix:** This auto-deletion is disabled in the `getMetaData` patch, ensuring that artist comments and history are never accidentally lost.
+
+### 4. Transactional Threading
+- **The Issue:** Background threading in file operations occasionally caused race conditions during the "Split Publish" workflow.
+- **The Fix:** The `RamFileManager.copy` method is patched to disable background threads by default, ensuring all file operations are synchronous and transactional.
+
 ## Project Context & Security
 
 Ramses-Fusion enforces a strict "Active Project" context to prevent data corruption and pipeline spillover.
