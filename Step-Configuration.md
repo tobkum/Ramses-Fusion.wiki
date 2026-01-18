@@ -32,6 +32,15 @@ The plugin includes a built-in `EXTENSION_MAP` that handles the most common VFX 
 | `PngFormat` | `.png` | Sequence |
 | `JpegFormat` | `.jpg` | Sequence |
 | `MXFFormat` | `.mxf` | Movie |
+| `TargaFormat` | `.tga` | Sequence |
+| `CineonFormat` | `.cin` | Sequence |
+| `SGIFormat` | `.sgi` | Sequence |
+| `AVIFormat` | `.avi` | Movie |
+| `BMPFormat` | `.bmp` | Sequence |
+| `PhotoshopFormat` | `.psd` | Sequence |
+| `SoftimageFormat` | `.pic` | Sequence |
+| `MayaFormat` | `.iff` | Sequence |
+| `Jpeg2000Format` | `.jp2` | Sequence |
 
 ## YAML Key Features
 
