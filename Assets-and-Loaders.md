@@ -26,7 +26,7 @@ The **Version History / Restore** button is your time machine for the current co
 ![Version History](images/version_history_restore.png)
 
 - It scans the working directory for all versions of your current file.
-- It displays a list showing the filename and the **Artist Comment** extracted from the file's metadata.
+- It displays a list showing the filename and the **Artist Note** extracted from the file's metadata.
 - Selecting a version will close your current composition and open the selected iteration.
 
 ## Best Practices

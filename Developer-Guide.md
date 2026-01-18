@@ -39,7 +39,7 @@ To ensure robustness, almost all UI event handlers are wrapped with the `@requir
 
 ### Monkey-Patching Strategy
 Located at the top of `lib/fusion_host.py`, the monkey-patching block is used to fix upstream bugs in the `ramses` library. This is preferred over shipping a modified version of the library as it makes updates easier to track. 
-- **Targeted fixes:** Character limits, case-sensitivity, and threading behavior.
+- **Targeted fixes:** 256-character naming support, case-insensitive Windows pathing, metadata preservation, and thread-safe socket communication.
 - **Implementation:** Replaces static methods and private class attributes using standard Python attribute assignment.
 
 ### Synchronous File Operations

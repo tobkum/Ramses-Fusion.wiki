@@ -44,7 +44,7 @@ The plugin interface is divided into five logical sections:
   3. **Database Update:** Increments the version in Ramses and updates the status (e.g., to "Done").
 
 > [!TIP]
-> **Comment Propagation:** Any comment you add during an **Update / Publish** or **Status Change** is now correctly attached to the new version in the database, ensuring your feedback is always part of the shot history.
+> **Note Propagation:** Any note you add during an **Update / Publish** or **Status Change** is now correctly attached to the new version in the database, and the archived filename is synchronized with the new status immediately.
 
 > [!IMPORTANT]
 > **Transactional Safety:** If the render fails or the output file is invalid, the plugin will **abort** the publish process. No files will be moved, and the database will not be updated. This ensures the "Published" state always reflects a successful render.

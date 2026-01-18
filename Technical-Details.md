@@ -17,7 +17,10 @@ The plugin ensures that every composition "knows" where it belongs. It embeds Ra
 - `Ramses.ItemUUID`: The unique ID of the Shot or Asset.
 - `Ramses.ProjectUUID`: The unique ID of the Project.
 
-This metadata is checked against the active Ramses Client project every time the UI refreshes. If the UUIDs don't match, the panel displays a **PROJECT MISMATCH** warning.
+This metadata is checked against the active Ramses Client project every time the UI refreshes. 
+
+- **Identity Resilience:** If a file is moved or renamed outside of Ramses, the plugin uses this metadata as a **fail-safe fallback**. It will attempt to recover the Shot/Asset identity from the DB using the embedded UUID, ensuring the plugin remains functional even if the file path is unregistered.
+- **Mismatch Protection:** If the UUIDs don't match the current project, the panel displays a **PROJECT MISMATCH** warning.
 
 ## Ramses API Monkey-Patching
 
