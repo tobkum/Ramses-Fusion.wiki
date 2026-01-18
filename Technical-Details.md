@@ -19,6 +19,27 @@ The plugin ensures that every composition "knows" where it belongs. It embeds Ra
 
 This metadata is checked against the active Ramses Client project every time the UI refreshes. If the UUIDs don't match, the panel displays a **PROJECT MISMATCH** warning.
 
+## Project Context & Security
+
+Ramses-Fusion enforces a strict "Active Project" context to prevent data corruption and pipeline spillover.
+
+- **Integrity over Convenience:** While Fusion allows opening any file, the plugin will only allow pipeline actions (Save, Publish, Import) if the file's internal metadata matches the project currently active in the Ramses Client.
+- **Why this matters:** In a multi-project studio, it is easy to accidentally publish a shot from "Project A" into the directory structure of "Project B" if they share similar step names (e.g., `Compositing`). The UUID check makes this human error technically impossible.
+- **Metadata Recovery:** If a file loses its identity (e.g., exported as a new version manually), the **Setup Scene** tool can re-inject the active project's UUIDs, re-binding the file to the pipeline.
+
+## Render Anchors
+
+The `_PREVIEW` and `_FINAL` nodes (called "Anchors") are the glue between Fusion and the Ramses pipeline.
+
+![Render Anchors](images/render_anchors_flow.png)
+
+- **Automated Placement:** When you click **Setup Scene**, the plugin looks for the `ActiveTool` in your flow and places the anchors exactly two grid units below it.
+- **Path Management:** The file paths for these nodes are **dynamically managed**. Every time the scene is saved or setup, the plugin recalculates the correct path based on the current Version and Step configuration, and updates the `Clip` input of the anchors.
+- **Safe Rendering:** By default, these nodes are set to `PassThrough` (disabled). The plugin only enables them during the automated **Preview** or **Publish** processes, ensuring you don't accidentally overwrite pipeline data during manual renders.
+- **Color Identity:** 
+  - `_PREVIEW`: Green (R: 0.3, G: 0.7, B: 0.3)
+  - `_FINAL`: Red (R: 0.7, G: 0.3, B: 0.3)
+
 ## Validation & Sequence Overrides
 
 When performing a **Scene Setup** or **Publish Validation**, the plugin follows a specific hierarchy for technical settings:

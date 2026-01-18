@@ -2,6 +2,8 @@
 
 **Ramses-Fusion** is an advanced, third-party pipeline integration between [Ramses](https://ramses.overmind-studios.de) and Blackmagic Fusion. It provides a specialized toolset to manage your compositions, assets, and renders directly within the Fusion interface.
 
+![Ramses-Fusion Main Panel](images/main_panel_full.png)
+
 ## Quick Links
 
 - [User Guide](User-Guide): Learn how to use the plugin for daily tasks.

@@ -12,7 +12,26 @@ Instead of writing YAML by hand, you can use the **Fusion Render Wizard**:
 5. Paste the text into the wizard. The parser specifically looks for the `Inputs = { ... }` block in the clipboard data.
 6. Click **Generate Config**.
 
-The wizard uses a robust Lua tokenizer to extract values. It even handles nested Fusion types like `FuID { "..." }` and `Number { Value = ... }`, converting them into simple YAML properties.
+![Fusion Render Wizard](images/render_wizard_pasted.png)
+
+### Internal Parser Logic
+The wizard uses a specialized, stack-based Lua parser designed specifically for Fusion's data structures:
+- **Unwrapping:** It automatically unwraps `FuID { ... }` and `Number { Value = ... }` structures into native YAML values.
+- **Flattening:** It strips nested table structures to create clean key-value pairs that the plugin can directly apply back to Fusion nodes.
+- **Comment Stripping:** It ignores Lua comments (`--`) within the pasted data.
+
+## Supported Formats
+The plugin includes a built-in `EXTENSION_MAP` that handles the most common VFX formats, automatically determining if they should be treated as **Image Sequences** or **Movie Files**:
+
+| Format ID | Extension | Type |
+| :--- | :--- | :--- |
+| `OpenEXRFormat` | `.exr` | Sequence |
+| `QuickTimeMovies` | `.mov` | Movie |
+| `DPXFormat` | `.dpx` | Sequence |
+| `TiffFormat` | `.tif` | Sequence |
+| `PngFormat` | `.png` | Sequence |
+| `JpegFormat` | `.jpg` | Sequence |
+| `MXFFormat` | `.mxf` | Movie |
 
 ## YAML Key Features
 

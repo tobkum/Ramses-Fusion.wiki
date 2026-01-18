@@ -27,8 +27,16 @@ If you are writing new tests, refer to `tests/mocks.py`. It contains a `MockFusi
 
 ## UI Event Loop
 
-The plugin uses Fusion's `bmd.UIDispatcher`. Note that `disp.RunLoop()` is blocking. To prevent Fusion from hanging if the daemon is slow:
-- High-latency network calls (like fetching statuses for 100+ shots) are wrapped in `concurrent.futures.ThreadPoolExecutor`.
+The plugin uses Fusion's `bmd.UIDispatcher`. Note that `disp.RunLoop()` is blocking. 
+
+### The `@requires_connection` Decorator
+To ensure robustness, almost all UI event handlers are wrapped with the `@requires_connection` decorator.
+- **Function:** It checks if the Ramses Daemon is online before executing the wrapped function.
+- **Behavior:** If the connection is lost, it automatically attempts a silent reconnect. If that fails, it shows a "Connection Lost" error and prevents the action from proceeding.
+- **Benefits:** This eliminated over 200 lines of repetitive check-and-return logic throughout `Ramses-Fusion.py`.
+
+### Threading and Latency
+High-latency network calls (like fetching statuses for 100+ shots) are wrapped in `concurrent.futures.ThreadPoolExecutor`.
 - The UI uses a "Header Refresh" logic that gates database queries based on the `currentFilePath`.
 
 ## Path Normalization

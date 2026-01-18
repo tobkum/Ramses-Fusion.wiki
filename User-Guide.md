@@ -6,10 +6,21 @@ This guide covers the daily workflows for artists using the Ramses-Fusion plugin
 
 The plugin interface is divided into five logical sections:
 
+![The Main Panel](images/main_panel_full.png)
+
 ### 1. Project & Scene
 - **Browse Shots / Tasks:** The "Switch Shot" wizard. Use this to find your assigned tasks. If a composition doesn't exist yet, it will offer to create one from a template or as a new empty file.
 - **Sync Project Settings:** Applies the project's resolution, FPS, and frame range to your current comp. It also adds the `_PREVIEW` and `_FINAL` Saver nodes if they are missing.
+  - **Color Coding:** The `_PREVIEW` node is colored **Green**, and the `_FINAL` node is colored **Red** for easy identification in the flow.
+
+![Render Anchors in Flow](images/render_anchors_flow.png)
+
 - **Open Ramses Client:** Launches the external Ramses application for full production management.
+
+> [!WARNING]
+> **Project Mismatch:** If you open a file belonging to a different project than the one currently active in the Ramses Client, the header will turn red and display a **PROJECT MISMATCH** warning. You must either switch the project in the Client or re-register the file using **Setup Scene**.
+>
+> ![Project Mismatch Warning](images/project_mismatch_warning.png)
 
 ### 2. Assets & Tools
 - **Import Published:** Bring in assets or renders from other pipeline steps.
@@ -24,7 +35,13 @@ The plugin interface is divided into five logical sections:
 
 ### 4. Review & Publish
 - **Create Preview:** Generates a movie file (usually ProRes 422) for supervisor review. The format can be customized via Step Configuration.
-- **Update / Publish:** The final step. This increments your version, renders the final master output, and saves a backup of your `.comp` file to the publish directory.
+- **Update / Publish:** The final step. This implements a **Split Publish** workflow:
+  1. **Final Master Render:** The plugin automatically enables the `_FINAL` anchor, renders the output to the project's export folder, and verifies the file integrity.
+  2. **Composition Backup:** Only if the render is successful, the plugin saves a timestamped backup of your current `.comp` file into the Step's `_published` folder.
+  3. **Database Update:** Increments the version in Ramses and updates the status (e.g., to "Done").
+
+> [!IMPORTANT]
+> **Transactional Safety:** If the render fails or the output file is invalid, the plugin will **abort** the publish process. No files will be moved, and the database will not be updated. This ensures the "Published" state always reflects a successful render.
 
 ### 5. Settings & Info
 - **Step Configuration:** (Leads/Admins only) Configure YAML rules for rendering.
@@ -37,6 +54,9 @@ The plugin interface is divided into five logical sections:
 ### Starting a New Shot
 1. Open the **Switch Shot** wizard.
 2. Select your Project, Step, and Shot.
+
+![Switch Shot Wizard](images/switch_shot_dialog.png)
+
    - **Performance:** The wizard is optimized to load hundreds of shots nearly instantly.
    - **Smart Filtering:** By default, the list skips shots that are "Not Started" or "On Standby" in the database to keep your view clean.
 3. If the shot is empty, select a template or "Empty Composition".

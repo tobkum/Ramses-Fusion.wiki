@@ -22,6 +22,9 @@ The **Replace Loader** tool allows you to swap the content of an existing Loader
 ## Versioning and the "Retrieve" Tool
 
 The **Version History / Restore** button is your time machine for the current composition.
+
+![Version History](images/version_history_restore.png)
+
 - It scans the working directory for all versions of your current file.
 - It displays a list showing the filename and the **Artist Comment** extracted from the file's metadata.
 - Selecting a version will close your current composition and open the selected iteration.
