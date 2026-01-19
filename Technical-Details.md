@@ -26,9 +26,9 @@ This metadata is checked against the active Ramses Client project every time the
 
 To resolve critical limitations in the core Ramses Python library without modifying third-party files, the plugin applies several "monkey-patches" to the `ramses` module during initialization in `fusion_host.py`.
 
-### 1. Case-Insensitive Path Matching
-- **The Issue:** Windows file systems are case-insensitive, but the default Ramses library performed case-sensitive string comparisons, leading to "Version Not Found" errors if paths had mixed casing.
-- **The Fix:** `RamFileManager` methods (like `getLatestVersionFilePath`) are patched to use `.lower()` for all identity comparisons.
+### 1. Robust Identity Matching
+- **The Issue:** The default Ramses library uses strict regex and 10-character limits for project/item names. This often leads to "Version Not Found" errors on Windows if names are long or if paths have mixed casing.
+- **The Fix:** `RamFileManager` methods (like `getLatestVersionFilePath`) are patched to use a robust identity resolver. It strips version blocks (e.g., `_WIP001`) from the filename and uses the resulting "base identity" with case-insensitive comparisons to find related versions.
 
 ### 2. Metadata Preservation
 - **The Issue:** By default, Ramses would auto-delete metadata entries if the corresponding file was temporarily missing (e.g., during a network hiccup or a rename operation).
@@ -37,6 +37,14 @@ To resolve critical limitations in the core Ramses Python library without modify
 ### 3. Transactional Threading
 - **The Issue:** Background threading in file operations occasionally caused race conditions during the "Split Publish" workflow.
 - **The Fix:** The `RamFileManager.copy` method is patched to disable background threads by default, ensuring all file operations are synchronous and transactional.
+
+### 4. State Propagation during Publish
+- **The Issue:** Standard Ramses publishing creates archived versions using the "old" state (e.g., WIP) even if the user is currently updating the status to "DONE".
+- **The Fix:** `RamHost.publish` is patched to accept a target state. This state is propagated to the archived filename and metadata immediately, ensuring the approved version on disk matches the approved status in the database.
+
+### 5. Dry Path Resolution (FS Silence)
+- **The Issue:** Querying publish or version paths in the standard API has the side-effect of automatically creating directories on disk, leading to hundreds of empty `_published` subfolders during UI refreshes.
+- **The Fix:** Path resolution methods are patched to be "dry." They calculate the target path without touching the filesystem. Directories are now explicitly created only during a confirmed Save or Publish action.
 
 ## Project Context & Security
 
