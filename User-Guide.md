@@ -18,7 +18,7 @@ The plugin interface is divided into five logical sections:
 - **Open Ramses Client:** Launches the external Ramses application for full production management.
 
 > [!WARNING]
-> **Project Mismatch:** If you open a file belonging to a different project than the one currently active in the Ramses Client, the header will turn red and display a **PROJECT MISMATCH** warning. You must either switch the project in the Client or re-register the file using **Setup Scene**.
+> **Project Mismatch:** If you open a file belonging to a different project than the one currently active in the Ramses Client, the header will turn red and display a **PROJECT MISMATCH** warning. You must switch the project in the Client.
 >
 > ![Project Mismatch Warning](images/project_mismatch_warning.png)
 
