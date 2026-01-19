@@ -64,7 +64,7 @@ The plugin interface is divided into five logical sections:
 ![Switch Shot Wizard](images/switch_shot_dialog.png)
 
    - **Performance:** The wizard is optimized to load hundreds of shots nearly instantly.
-   - **Smart Filtering:** By default, the list skips shots that are "Not Started" or "On Standby" in the database to keep your view clean.
+   - **Smart Filtering:** By default, the list skips shots that are "Nothing to do" or "Standby" in the database to keep your view clean.
 3. If the shot is empty, select a template or "Empty Composition".
 4. Click **OK**. The file will be created and saved automatically in the correct pipeline path, and its status will be auto-updated to **WIP**.
 
@@ -76,7 +76,7 @@ The plugin interface is divided into five logical sections:
 ### Submitting for Review
 1. Ensure your flow is connected to the `_PREVIEW` Saver node.
 2. Click **Create Preview**.
-3. Once the render is finished, you can use **Update / Publish** to change the status to "Review".
+3. Once the render is finished, you can use **Update / Publish** to change the status to "Ready For Review".
 
 ### Finalizing (Publishing)
 1. Ensure your final output is connected to the `_FINAL` Saver node.
