@@ -59,7 +59,7 @@ The plugin interface is divided into five logical sections:
 
 ### Starting a New Shot
 1. Open the **Switch Shot** wizard.
-2. Select your Project, Step, and Shot.
+2. Select your Step and Shot.
 
 <img src="images/switch_shot_dialog.png" alt="Switch Shot Wizard" width="450">
 
