@@ -11,14 +11,14 @@ Common issues and solutions for the Ramses-Fusion plugin.
   2. Check that you are logged in within the Ramses Client.
   3. Verify the **Port** in the Plugin Settings matches the port in the Ramses Client (default is 5566).
 
-![Plugin Settings](images/settings_tab.png)
+<img src="images/settings_tab.png" alt="Plugin Settings" width="500">
 
 ## Pipeline Errors
 
 ### "Project Mismatch"
 - **Cause:** You opened a file that belongs to "Project A", but the Ramses Client is currently set to "Project B".
 
-![Project Mismatch Warning](images/project_mismatch_warning.png)
+<img src="images/project_mismatch_warning.png" alt="Project Mismatch Warning" width="300">
 
 - **Solution:** 
   - Change the active project in the Ramses Client application.

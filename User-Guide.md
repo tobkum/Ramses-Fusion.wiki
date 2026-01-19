@@ -6,7 +6,7 @@ This guide covers the daily workflows for artists using the Ramses-Fusion plugin
 
 The plugin interface is divided into five logical sections:
 
-![The Main Panel](images/main_panel_full.png)
+<img src="images/main_panel_full.png" alt="The Main Panel" width="300">
 
 ### 1. Project & Scene
 - **Browse Shots / Tasks:** The "Switch Shot" wizard. Use this to find your assigned tasks. If a composition doesn't exist yet, it will offer to create one from a template or as a new empty file.
@@ -20,7 +20,7 @@ The plugin interface is divided into five logical sections:
 > [!WARNING]
 > **Project Mismatch:** If you open a file belonging to a different project than the one currently active in the Ramses Client, the header will turn red and display a **PROJECT MISMATCH** warning. You must switch the project in the Client.
 >
-> ![Project Mismatch Warning](images/project_mismatch_warning.png)
+> <img src="images/project_mismatch_warning.png" alt="Project Mismatch Warning" width="300">
 
 ### 2. Assets & Tools
 - **Import Published:** Bring in assets or renders from other pipeline steps.
@@ -32,7 +32,7 @@ The plugin interface is divided into five logical sections:
 - **Incremental Save:** Saves a new version (e.g., `v001` -> `v002`).
 - **Add Note:** Attach a descriptive comment to your current version in the Ramses database. These notes are visible to production and appear in the Version History list.
 
-![Add Note Dialog](images/add_note_dialog.png)
+<img src="images/add_note_dialog.png" alt="Add Note Dialog" width="450">
 
 - **Version History / Restore:** Browse previous versions and roll back if needed.
 
@@ -61,7 +61,7 @@ The plugin interface is divided into five logical sections:
 1. Open the **Switch Shot** wizard.
 2. Select your Project, Step, and Shot.
 
-![Switch Shot Wizard](images/switch_shot_dialog.png)
+<img src="images/switch_shot_dialog.png" alt="Switch Shot Wizard" width="450">
 
    - **Performance:** The wizard is optimized to load hundreds of shots nearly instantly.
    - **Smart Filtering:** By default, the list skips shots that are "Nothing to do" or "Standby" in the database to keep your view clean.
@@ -81,5 +81,5 @@ The plugin interface is divided into five logical sections:
 ### Finalizing (Publishing)
 1. Ensure your final output is connected to the `_FINAL` Saver node.
 2. Click **Update / Publish**.
-3. Select "Publish Final" and set the state to "Done" or "Approved".
+3. Select "Publish Final" and set the state to "Finished".
 4. The plugin will render the final master and backup your composition.

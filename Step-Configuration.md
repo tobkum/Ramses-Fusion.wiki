@@ -12,7 +12,7 @@ Instead of writing YAML by hand, you can use the **Fusion Render Wizard**:
 5. Paste the text into the wizard. The parser specifically looks for the `Inputs = { ... }` block in the clipboard data.
 6. Click **Generate Config**.
 
-![Fusion Render Wizard](images/render_wizard_pasted.png)
+<img src="images/render_wizard_pasted.png" alt="Fusion Render Wizard" width="800">
 
 ### Internal Parser Logic
 The wizard uses a specialized, stack-based Lua parser designed specifically for Fusion's data structures:
