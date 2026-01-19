@@ -62,10 +62,19 @@ The `_PREVIEW` and `_FINAL` nodes (called "Anchors") are the glue between Fusion
 
 - **Automated Placement:** When you click **Setup Scene**, the plugin looks for the `ActiveTool` in your flow and places the anchors exactly two grid units below it.
 - **Path Management:** The file paths for these nodes are **dynamically managed**. Every time the scene is saved or setup, the plugin recalculates the correct path based on the current Version and Step configuration, and updates the `Clip` input of the anchors.
+- **Configuration Hierarchy:** To ensure consistency, the plugin configures these nodes using the following priority:
+    1. **Step YAML:** Custom settings defined in the Ramses Step Configuration (via the Render Wizard).
+    2. **Studio Defaults:** If no YAML is found, the plugin enforces a studio standard (Apple ProRes 422 for Previews, 422 HQ for Finals).
 - **Safe Rendering:** By default, these nodes are set to `PassThrough` (disabled). The plugin only enables them during the automated **Preview** or **Publish** processes, ensuring you don't accidentally overwrite pipeline data during manual renders.
-- **Color Identity:** 
-  - `_PREVIEW`: Green (R: 0.3, G: 0.7, B: 0.3)
-  - `_FINAL`: Red (R: 0.7, G: 0.3, B: 0.3)
+
+## Render Verification & Integrity
+
+Unlike the standard API which assumes a render is successful if the process finishes, Ramses-Fusion implements a **Transactional Verification** layer:
+
+- **Post-Render Check:** After Fusion reports a successful render, the plugin executes `_verify_render_output`.
+- **Integrity Validation:** It verifies that the file exists on disk and has a non-zero file size. 
+- **Sequence Awareness:** For image sequences, it performs a wildcard search (matching padding like `.0000.`) to ensure the frames were actually written.
+- **Atomic Abort:** If verification fails (e.g., due to a full disk or network lag), the plugin **aborts the entire publish transaction**. No backup is created, and the database status remains unchanged, preventing "Ghost Publishes."
 
 ## Validation & Sequence Overrides
 
