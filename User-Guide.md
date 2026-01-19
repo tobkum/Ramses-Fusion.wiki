@@ -8,7 +8,8 @@ The plugin interface is divided into five logical sections:
 
 <img src="images/main_panel_full.png" alt="The Main Panel" width="300">
 
-> **Tip:** The **context header** at the top (showing project, shot, and step) is clickable. Click it anytime to refresh the panel and re-sync with the Ramses Client.
+> [!TIP]
+>  The **context header** at the top (showing project, sequence, shot, and step) is clickable. Click it anytime to refresh the panel and re-sync with the Ramses Client/active Fusion comp.
 
 ### 1. Project & Scene
 - **Browse Shots / Tasks:** The "Switch Shot" wizard. Use this to find your assigned tasks. If a composition doesn't exist yet, it will offer to create one from a template or as a new empty file.
