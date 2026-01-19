@@ -86,6 +86,7 @@ When performing a **Scene Setup** or **Publish Validation**, the plugin follows 
 ## UI Header Logic
 
 The "Hero" header in the panel provides real-time status:
+- **Clickable Refresh:** The entire header is a button. Clicking it triggers a full UI refresh and re-syncs with the Ramses Client. A subtle refresh icon (↻) in the top-right corner hints at this functionality.
 - **Priority:** Displays suffixes based on Ramses priority levels:
   - `!` (Yellow) for Priority 1.
   - `!!` (Orange) for Priority 2 (Urgent).

@@ -20,9 +20,9 @@ Common issues and solutions for the Ramses-Fusion plugin.
 
 <img src="images/project_mismatch_warning.png" alt="Project Mismatch Warning" width="300">
 
-- **Solution:** 
+- **Solution:**
   - Change the active project in the Ramses Client application.
-  - Click the **Refresh** button in the Fusion panel.
+  - Click the **context header** (the project/shot display at the top of the panel) to refresh.
 
 ### "Scene Identity Missing"
 - **Cause:** The current composition was saved manually outside of the Ramses-Fusion plugin and lacks metadata.
