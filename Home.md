@@ -19,6 +19,7 @@
 2.  Locate the `Ramses-Fusion` folder inside this repository (the one containing `Ramses-Fusion.py`).
 3.  Copy this folder to your Fusion Scripts directory:
     - **Windows:** `%AppData%\Blackmagic Design\Fusion\Scripts\Comp\Ramses-Fusion`
+    - **macOS:** `~/Library/Application Support/Blackmagic Design/Fusion/Scripts/Comp/Ramses-Fusion`
     - **Linux:** `~/.local/share/BlackmagicDesign/Fusion/Scripts/Comp/Ramses-Fusion`
     - *Note: Ensure the path ends with `.../Scripts/Comp/Ramses-Fusion/Ramses-Fusion.py`.*
 4.  Launch Fusion.

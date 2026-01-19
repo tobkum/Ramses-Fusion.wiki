@@ -72,8 +72,8 @@ The `_PREVIEW` and `_FINAL` nodes (called "Anchors") are the glue between Fusion
 Unlike the standard API which assumes a render is successful if the process finishes, Ramses-Fusion implements a **Transactional Verification** layer:
 
 - **Post-Render Check:** After Fusion reports a successful render, the plugin executes `_verify_render_output`.
-- **Integrity Validation:** It verifies that the file exists on disk and has a non-zero file size. 
-- **Sequence Awareness:** For image sequences, it performs a wildcard search (matching padding like `.0000.`) to ensure the frames were actually written.
+- **Integrity Validation:** It verifies that the file exists on disk and has a non-zero file size.
+- **Sequence Awareness:** For image sequences, the plugin uses a precise regex pattern to detect padding placeholders between dots (e.g., `.0000.`, `.####.`, `.%04d.`) and converts them to wildcards for a glob search. This ensures frames were actually written without false matches on unrelated filenames.
 - **Atomic Abort:** If verification fails (e.g., due to a full disk or network lag), the plugin **aborts the entire publish transaction**. No backup is created, and the database status remains unchanged, preventing "Ghost Publishes."
 
 ## Validation & Sequence Overrides

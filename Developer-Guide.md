@@ -7,16 +7,45 @@ This page is for TD (Technical Directors) or Developers looking to maintain or e
 - `Ramses-Fusion.py`: The entry point. Contains the `RamsesFusionApp` class (UI and high-level logic).
 - `lib/fusion_host.py`: The bridge. Implements the `FusionHost` class, which inherits from `ramses.RamHost`.
 - `lib/fusion_config.py`: The Lua parser. Contains `FusionConfig` for parsing and applying Saver node settings.
-- `lib/ramses/`: The core Ramses Python API.
+- `lib/ramses/`: The core Ramses Python API. **Do not modify these files.**
 - `tests/`: A comprehensive test suite using `unittest` and `unittest.mock`.
+
+## Module Exports
+
+Both main modules define `__all__` for clear public API boundaries:
+
+```python
+# fusion_host.py
+__all__ = ["FusionHost"]
+
+# fusion_config.py
+__all__ = ["FusionConfig"]
+```
+
+### Render Format Constants
+
+`fusion_host.py` exports constants for standardized render formats:
+
+```python
+FORMAT_QUICKTIME = "QuickTimeMovies"
+CODEC_PRORES_422 = "Apple ProRes 422_apcn"      # Preview default
+CODEC_PRORES_422_HQ = "Apple ProRes 422 HQ_apch"  # Final default
+```
+
+Use these constants instead of hardcoding strings when extending render functionality.
 
 ## Running Tests
 
 The project uses a mock Fusion environment to run tests without needing Fusion open.
+
+**Requirements:** Python 3.9+ (tested with 3.10, 3.11, 3.14)
+
 To run the full suite:
 1.  Open a terminal in the project root.
-2.  Run the batch file: `run_tests.bat`
-3.  Or use Python directly: `python -m unittest discover tests`
+2.  Run the batch file: `run_tests.bat` (Windows)
+3.  Or use Python directly: `python -m unittest discover tests -v`
+
+All 48 tests should pass. If any fail, check for missing dependencies or Python version issues.
 
 ## Mocking the Fusion API
 

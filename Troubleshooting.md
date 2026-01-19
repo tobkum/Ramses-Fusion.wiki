@@ -9,7 +9,7 @@ Common issues and solutions for the Ramses-Fusion plugin.
 - **Solution:** 
   1. Ensure the Ramses Client application is running.
   2. Check that you are logged in within the Ramses Client.
-  3. Verify the **Port** in the Plugin Settings matches the port in the Ramses Client (default is 5566).
+  3. Verify the **Port** in the Plugin Settings matches the port in the Ramses Client (default is 5141).
 
 <img src="images/settings_tab.png" alt="Plugin Settings" width="500">
 
