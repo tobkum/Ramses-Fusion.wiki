@@ -44,6 +44,27 @@ The plugin includes a built-in `EXTENSION_MAP` that handles the most common VFX 
 
 ## YAML Key Features
 
+### Export Destination Support
+The plugin supports two destinations for **Final Renders**, configurable via the Wizard or YAML:
+
+1. **Project Export (Default):**
+   - Renders to the project's global `06-EXPORT/` folder.
+   - **Filename:** Unversioned master (e.g., `PROJ_S_Shot01_COMP.mov`).
+   - Best for final client outputs or editorial delivery.
+
+2. **Step Export (`_published`):**
+   - Renders to the Step's `_published/` folder alongside the script backup.
+   - **Filename:** Versioned (e.g., `PROJ_S_Shot01_COMP_v003.mov`).
+   - Best for intermediate steps (e.g., Layout, Anim) that need to be imported by downstream departments.
+
+**Configuration:**
+```yaml
+fusion:
+  final:
+    format: "QuickTimeMovies"
+    export_dest: "step"   # Options: "project" (default), "step"
+```
+
 ### Image Sequences vs. Movies
 If `image_sequence` is set to `true`:
 - The plugin automatically creates a subfolder named after the file (e.g., `Shot_v001/`).

@@ -42,7 +42,7 @@ The plugin interface is divided into five logical sections:
 ### 4. Review & Publish
 - **Create Preview:** Generates a movie file (usually ProRes 422) for supervisor review. The format can be customized via Step Configuration.
 - **Update / Publish:** The final step. This implements a **Split Publish** workflow:
-  1. **Final Master Render:** The plugin automatically enables the `_FINAL` anchor, renders the output to the project's export folder, and verifies the file integrity.
+  1. **Final Master Render:** The plugin automatically enables the `_FINAL` anchor and renders the output. The destination (Project Export folder or Step Published folder) depends on the [[Step Configuration]].
   2. **Composition Backup:** Only if the render is successful, the plugin saves a timestamped backup of your current `.comp` file into a version-specific subfolder within the Step's `_published` directory (e.g., `_published/005_DONE/`).
   3. **Database Update:** Increments the version in Ramses and updates the status (e.g., to "Done").
 
