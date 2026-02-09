@@ -33,6 +33,3 @@
 - **Technical Validation:** Automatic checks for resolution and range mismatches before publishing.
 - **Integrated Rendering:** Automated Preview and Final renders with standardized codecs.
 - **Pipeline Automation:** Step-specific YAML configurations for render formats and paths.
-
----
-*Developed for Overmind Studios.*
