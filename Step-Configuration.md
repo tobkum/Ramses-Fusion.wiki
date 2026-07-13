@@ -86,6 +86,13 @@ fusion:
     source_numbering: true   # rendered files numbered like the source plate
 ```
 
+**No hand-written YAML needed:** simply tick **Set Sequence Start** on the
+Saver before copying it into the Render Wizard — the wizard turns it into
+`source_numbering: true`. Whatever number is in the *Sequence Start Frame*
+field is ignored on purpose: the plugin resolves each shot's plate start
+dynamically at render-setup time, so one shot's frame number is never baked
+into the step config.
+
 - The comp timeline is untouched — artists keep working at 1001. Only the
   output filenames change, via the Saver's native *Set Sequence Start*
   controls (`file number = plate start + frame − comp global start`), so
