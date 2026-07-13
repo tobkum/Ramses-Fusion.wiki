@@ -26,8 +26,8 @@ The plugin interface is divided into five logical sections:
 > <img src="images/project_mismatch_warning.png" alt="Project Mismatch Warning" width="300">
 
 ### 2. Assets & Tools
-- **Import Published:** Bring in assets or renders from other pipeline steps.
-- **Replace Loader:** Swap the source of a selected Loader node with a different version or a new asset.
+- **Import Published:** Bring in assets or renders from other pipeline steps. Published `.comp` files (e.g. SynthEyes tracking exports) are merged into your flow instead of loaded as footage.
+- **Replace Loader:** Swap the source of a selected Loader node with a different version or a new asset. Outdated Loaders are highlighted **orange** in the flow (see [[Assets and Loaders]]).
 - **Save as Template:** Saves your current composition into the Step's template folder, making it available for others starting new shots in the same step.
 
 ### 3. Saving & Iteration
@@ -40,7 +40,7 @@ The plugin interface is divided into five logical sections:
 - **Version History / Restore:** Browse previous versions and roll back if needed.
 
 ### 4. Review & Publish
-- **Create Preview:** Generates a movie file (usually ProRes 422) for supervisor review. The format can be customized via Step Configuration.
+- **Create Preview:** Generates a movie file (usually ProRes 422) for supervisor review. It is saved into the shot's `_preview` folder, where the Ramses Client and Ramses-Out pick it up. The format can be customized via Step Configuration.
 - **Update / Publish:** The final step. This implements a **Split Publish** workflow:
   1. **Final Master Render:** The plugin automatically enables the `_FINAL` anchor and renders the output. The destination (Project Export folder or Step Published folder) depends on the [[Step Configuration]].
   2. **Composition Backup:** Only if the render is successful, the plugin saves a timestamped backup of your current `.comp` file into a version-specific subfolder within the Step's `_published` directory (e.g., `_published/005_DONE/`).

@@ -66,6 +66,7 @@ The `_PREVIEW` and `_FINAL` nodes (called "Anchors") are the glue between Fusion
     1. **Step YAML:** Custom settings defined in the Ramses Step Configuration (via the Render Wizard).
     2. **Studio Defaults:** If no YAML is found, the plugin enforces a studio standard (Apple ProRes 422 for Previews, 422 HQ for Finals).
 - **Safe Rendering:** By default, these nodes are set to `PassThrough` (disabled). The plugin only enables them during the automated **Preview** or **Publish** processes, ensuring you don't accidentally overwrite pipeline data during manual renders.
+- **Output Frame Numbering:** When a step's YAML contains `source_numbering`, the plugin also manages the Saver's *Set Sequence Start* inputs: `true` numbers rendered files from the source plate's first frame (resolved per shot from the plate Loader or the latest published plate), `false` enforces comp-time numbering, and an absent key leaves the Saver untouched. See [[Step Configuration]].
 
 ## Render Verification & Integrity
 

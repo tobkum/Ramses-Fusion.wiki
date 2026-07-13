@@ -45,7 +45,7 @@ To run the full suite:
 2.  Run the batch file: `run_tests.bat` (Windows)
 3.  Or use Python directly: `python -m unittest discover tests -v`
 
-All 48 tests should pass. If any fail, check for missing dependencies or Python version issues.
+All tests must pass (121 at the time of writing). If any fail, check for missing dependencies or Python version issues.
 
 ## Mocking the Fusion API
 

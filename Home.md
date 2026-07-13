@@ -32,4 +32,5 @@
 - **Iteration:** Save versions, add notes, and restore previous iterations.
 - **Technical Validation:** Automatic checks for resolution and range mismatches before publishing.
 - **Integrated Rendering:** Automated Preview and Final renders with standardized codecs.
+- **Client-Ready Deliverables:** Client naming from the ingested source media, and optional source-plate frame numbering for sequence deliveries.
 - **Pipeline Automation:** Step-specific YAML configurations for render formats and paths.

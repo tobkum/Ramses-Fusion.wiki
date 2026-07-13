@@ -12,11 +12,24 @@ When you use the **Import Published** button:
     - *Safety:* If a node with that name already exists, the plugin appends a numeric suffix (e.g., `SH010_Animation_1`).
 4.  **Timeline Alignment:** The `Global In` time of the Loader is automatically set to your project's **Comp Start Frame** (defined in Plugin Settings).
 
+> [!NOTE]
+> **Tracking data (.comp files):** If you import a published `.comp` file (e.g. tracking data exported by Ramses-Syntheyes), the plugin **merges its nodes into your current composition** instead of creating a Loader — a Loader cannot load a `.comp` file.
+
+## Outdated Loader Detection
+
+The plugin continuously watches your Loaders for newer published versions:
+
+- Every time the composition path changes (or the header is refreshed), each Loader pointing into a `_published` folder is compared against the **latest published version** of that asset.
+- **Outdated Loaders turn orange** in the flow, and their node comment names the newer version (e.g. "New version available: 003_OK").
+- The context header shows a count of outdated inputs so you notice without scanning the flow.
+- Up-to-date Loaders get their default tile color back automatically.
+
 ## Replacing and Updating
 
 The **Replace Loader** tool allows you to swap the content of an existing Loader while preserving its position and connections in the flow.
 
 - **How to use:** Select a Loader node and click **Replace Loader**. Select the new file, and the node's `Clip` path will be updated.
+- **Smart Update:** If the selected Loader is an outdated Ramses asset, the plugin offers the latest published version directly.
 - **Naming Logic:** If the node still has a generic name (like `Loader1`), the plugin will automatically rename it to match the new asset's identity.
 
 ## Versioning and the "Retrieve" Tool
