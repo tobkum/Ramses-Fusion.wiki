@@ -11,6 +11,7 @@ When you use the **Import Published** button:
     - *Example:* If you import a render from the `Animation` step for shot `SH010`, the node will be named `SH010_Animation`.
     - *Safety:* If a node with that name already exists, the plugin appends a numeric suffix (e.g., `SH010_Animation_1`).
 4.  **Timeline Alignment:** The `Global In` time of the Loader is automatically set to your project's **Comp Start Frame** (defined in Plugin Settings).
+5.  **Sequence Collapsing:** Selecting the frames of an image sequence creates **one** Loader (pointed at the first frame — Fusion loads the whole sequence from it), never one per frame. Pipeline sidecar files (`.ramses_complete`, `_ramses_data.json`) are skipped automatically.
 
 > [!NOTE]
 > **Tracking data (.comp files):** If you import a published `.comp` file (e.g. tracking data exported by Ramses-Syntheyes), the plugin **merges its nodes into your current composition** instead of creating a Loader — a Loader cannot load a `.comp` file.
