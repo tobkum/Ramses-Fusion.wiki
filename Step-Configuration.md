@@ -72,6 +72,39 @@ If `image_sequence` is set to `true`:
 - **Frame Padding:** Filenames are automatically padded with zeroes (e.g., `Shot_v001.0001.exr`). The padding length is calculated based on the total frame range (minimum 4 digits).
 - This is automatically suggested by the Wizard for formats like **EXR**, **DPX**, or **PNG**.
 
+### Source-Plate Frame Numbering
+By default, rendered image sequences are numbered by comp time (the studio
+start-frame convention, e.g. `1001`). For deliveries that must carry the
+**plate's original frame numbers** (client numbering), enable
+`source_numbering`:
+
+```yaml
+fusion:
+  final:
+    format: "OpenEXRFormat"
+    image_sequence: true
+    source_numbering: true   # rendered files numbered like the source plate
+```
+
+- The comp timeline is untouched — artists keep working at 1001. Only the
+  output filenames change, via the Saver's native *Set Sequence Start*
+  controls (`file number = plate start + frame − comp global start`), so
+  partial re-renders stay consistent.
+- The plate's first frame is detected from the plate Loader in the comp
+  (a Loader whose clip lives in a plate step's `_published` folder), falling
+  back to the latest published plate version on disk. Plate steps are the
+  ones named in the `plateStepNames` user setting (default: `Plate`,
+  `Ingest`, `Footage` — shared with Ramses-Syntheyes).
+- If no plate numbering can be found, the render falls back to comp-time
+  numbering and a warning is logged.
+- `source_numbering: false` enforces comp-time numbering; **omitting the key
+  leaves the Saver's sequence-start settings entirely under manual control.**
+- Only applies to image sequences — movie masters (`.mov`, `.mxf`) have no
+  frame numbering.
+- **Render-farm note:** frame-completion checkers (e.g. Deadline) that assume
+  output numbers equal comp frames will report false missing frames when an
+  offset is active.
+
 ### Automated Property Flattening
 The wizard flattens complex Fusion input IDs into simple keys. For example, if you paste a QuickTime saver, it extracts:
 `QuickTimeMovies.Compression: Apple ProRes 422_apcn`
