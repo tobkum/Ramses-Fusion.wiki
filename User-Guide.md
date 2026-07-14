@@ -41,6 +41,7 @@ The plugin interface is divided into five logical sections:
 
 ### 4. Review & Publish
 - **Create Preview:** Generates a movie file (usually ProRes 422) for supervisor review. It is saved into the shot's `_preview` folder, where the Ramses Client and Ramses-Out pick it up. The format can be customized via Step Configuration.
+  - The small button to its right opens the current preview in your system's default media player. It's only enabled once a preview file actually exists for the current shot/step.
 - **Update / Publish:** The final step. This implements a **Split Publish** workflow:
   1. **Final Master Render:** The plugin automatically enables the `_FINAL` anchor and renders the output. The destination (Project Export folder or Step Published folder) depends on the [[Step Configuration]].
   2. **Composition Backup:** Only if the render is successful, the plugin saves a timestamped backup of your current `.comp` file into a version-specific subfolder within the Step's `_published` directory (e.g., `_published/005_DONE/`).
@@ -79,7 +80,8 @@ The plugin interface is divided into five logical sections:
 ### Submitting for Review
 1. Ensure your flow is connected to the `_PREVIEW` Saver node.
 2. Click **Create Preview**.
-3. Once the render is finished, you can use **Update / Publish** to change the status to "Ready For Review".
+3. Use the side-button next to **Create Preview** to open the render in your default media player and check it before submitting.
+4. Once you're happy with it, use **Update / Publish** to change the status to "Ready For Review".
 
 ### Finalizing (Publishing)
 1. Ensure your final output is connected to the `_FINAL` Saver node.
