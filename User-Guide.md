@@ -26,7 +26,7 @@ The plugin interface is divided into five logical sections:
 > <img src="images/project_mismatch_warning.png" alt="Project Mismatch Warning" width="300">
 
 ### 2. Assets & Tools
-- **Import Published:** Bring in assets or renders from other pipeline steps. Published `.comp` files (e.g. SynthEyes tracking exports) are merged into your flow instead of loaded as footage.
+- **Import Published:** Bring in assets or renders from other pipeline steps. The browser lists each published version's deliverables as separate rows, so you can pick exactly what you need — a render, an image sequence, or a `.comp`. Published `.comp` files (e.g. SynthEyes tracking exports) are merged into your flow instead of loaded as footage (see [[Assets and Loaders]]).
 - **Replace Loader:** Swap the source of a selected Loader node with a different version or a new asset. Outdated Loaders are highlighted **orange** in the flow (see [[Assets and Loaders]]).
 - **Save as Template:** Saves your current composition into the Step's template folder, making it available for others starting new shots in the same step.
 
@@ -68,9 +68,13 @@ The plugin interface is divided into five logical sections:
 <img src="images/switch_shot_dialog.png" alt="Switch Shot Wizard" width="450">
 
    - **Performance:** The wizard is optimized to load hundreds of shots nearly instantly.
-   - **Smart Filtering:** By default, the list skips shots that are "Nothing to do" or "Standby" in the database to keep your view clean.
+   - **Smart Filtering:** By default, the list skips only shots marked "Nothing to do" in the database. Shots on **Standby** (including freshly-added ones that haven't been started yet) stay visible, so new work never disappears from the list.
 3. If the shot is empty, select a template or "Empty Composition".
 4. Click **OK**. The file will be created and saved automatically in the correct pipeline path, and its status will be auto-updated to **WIP**.
+   - **Claiming:** If the shot wasn't already assigned to anyone, creating it here assigns it to **you** automatically — so an "up for grabs" shot becomes yours the moment you start it. If a lead already assigned it to someone, that assignment is left untouched.
+
+> [!TIP]
+> **Whose shot is this?** When you open, save, or render a preview on a shot that's assigned to **someone else**, the feedback line at the bottom of the panel shows a reminder in amber (e.g. `assigned to Jane Doe`). Your own shots and unassigned shots show no such note — so if you see it, double-check you meant to work on that shot.
 
 ### Working and Iterating
 - Use **Incremental Save** frequently.
