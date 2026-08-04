@@ -30,21 +30,21 @@ To resolve critical limitations in the core Ramses Python library without modify
 - **The Issue:** The default Ramses library uses strict regex and 10-character limits for project/item names. This often leads to "Version Not Found" errors on Windows if names are long or if paths have mixed casing.
 - **The Fix:** `RamFileManager` methods (like `getLatestVersionFilePath`) are patched to use a robust identity resolver. It strips version blocks (e.g., `_WIP001`) from the filename and uses the resulting "base identity" with case-insensitive comparisons to find related versions.
 
-### 2. Metadata Preservation
-- **The Issue:** By default, Ramses would auto-delete metadata entries if the corresponding file was temporarily missing (e.g., during a network hiccup or a rename operation).
-- **The Fix:** This auto-deletion is disabled in the `getMetaData` patch, ensuring that artist comments and history are never accidentally lost.
-
-### 3. Transactional Threading
+### 2. Transactional Threading
 - **The Issue:** Background threading in file operations occasionally caused race conditions during the "Split Publish" workflow.
 - **The Fix:** The `RamFileManager.copy` method is patched to disable background threads by default, ensuring all file operations are synchronous and transactional.
 
-### 4. State Propagation during Publish
+### 3. State Propagation during Publish
 - **The Issue:** Standard Ramses publishing creates archived versions using the "old" state (e.g., WIP) even if the user is currently updating the status to "DONE".
 - **The Fix:** `RamHost.publish` is patched to accept a target state. This state is propagated to the archived filename and metadata immediately, ensuring the approved version on disk matches the approved status in the database.
 
-### 5. Dry Path Resolution (FS Silence)
+### 4. Dry Path Resolution (FS Silence)
 - **The Issue:** Querying publish or version paths in the standard API has the side-effect of automatically creating directories on disk, leading to hundreds of empty `_published` subfolders during UI refreshes.
-- **The Fix:** Path resolution methods are patched to be "dry." They calculate the target path without touching the filesystem. Directories are now explicitly created only during a confirmed Save or Publish action.
+- **The Fix:** `lib/ramses_patches.py` installs a permanent wrapper around `os.makedirs` that obeys a thread-local flag, plus a `DisableMakedirs` context manager to raise it. Read-only lookups run inside `with DisableMakedirs():` and cannot create anything; directories are created only during a confirmed Save or Publish. The flag is thread-local rather than a swapped function object so that concurrent (and nested) blocks cannot clobber each other's state.
+
+### What used to be here
+
+Two patches were removed once the vendored SDK was updated to Ramses-Py `d19ce44`, because upstream fixed the underlying defects: **metadata preservation** (the SDK no longer deletes metadata entries whose file is temporarily missing) and **daemon error handling** (`online()` no longer leaks socket exceptions). They were dropped rather than left in place — a patch that replaces a method wholesale keeps overriding upstream forever, hiding any later improvement to it. The behaviour is still covered by tests, which now assert it of the SDK itself. `apply()` currently installs nothing and remains only as the hook for the next patch. See `UPSTREAM_SDK_FINDINGS.md` in the repository for the defects that are still open upstream.
 
 ## Project Context & Security
 
@@ -74,8 +74,13 @@ Unlike the standard API which assumes a render is successful if the process fini
 
 - **Post-Render Check:** After Fusion reports a successful render, the plugin executes `_verify_render_output`.
 - **Integrity Validation:** It verifies that the file exists on disk and has a non-zero file size.
-- **Sequence Awareness:** For image sequences, the plugin uses a precise regex pattern to detect padding placeholders between dots (e.g., `.0000.`, `.####.`, `.%04d.`) and converts them to wildcards for a glob search. This ensures frames were actually written without false matches on unrelated filenames.
+- **Completeness, not just presence:** A sequence is **counted**, not sampled. Checking only that *some* frame exists passed a render that died partway through: the folder is full of perfectly valid EXRs, the publish is marked complete, and the gap surfaces at delivery. `expectedFrameCount` derives the frame count from the comp's render range and the count must match.
+- **Sequence Awareness:** The padding placeholder between dots (`.0000.`, `.####.`, `.%04d.`) is located by regex and replaced with `\d+` in an anchored pattern, so a neighbouring render sharing the stem cannot be counted towards this one. (A glob `*` here was too loose — it matched things like `SH010.preview.exr`.)
+- **One directory read:** The count comes from a single `os.scandir` pass rather than a glob plus a `stat` per match. Renders land on a synced network share, where every `stat` is a round trip: a 300-frame sequence costs ~600 of them the obvious way. Measured at 18 ms versus 0.5 ms on a local SSD, and the gap widens on the share. `os.scandir` carries the file size on the entry, so the non-empty check is free.
 - **Atomic Abort:** If verification fails (e.g., due to a full disk or network lag), the plugin **aborts the entire publish transaction**. No backup is created, and the database status remains unchanged, preventing "Ghost Publishes."
+
+> [!NOTE]
+> **The unset-range sentinel.** Fusion reports an unset render range as `-1000000000`, not as `nil`. `compRenderRange` resolves `COMPN_RenderStart/End`, treats that sentinel as unset, falls back to the global range, and returns `(None, None)` if neither is set — in which case the frame count is `0` and the completeness check is skipped rather than failing every render on a comp that has no explicit render range.
 
 ## Validation & Sequence Overrides
 
@@ -83,6 +88,14 @@ When performing a **Scene Setup** or **Publish Validation**, the plugin follows 
 1.  **Sequence Settings:** If the item is a Shot, the plugin first checks its parent Sequence for resolution, FPS, and Pixel Aspect Ratio overrides.
 2.  **Project Settings:** If no sequence override exists, it falls back to the global Project settings.
 3.  **Local Settings:** The plugin's own settings (e.g., "Comp Start Frame") are used to determine timeline offsets.
+
+### Offering the repair
+
+Validation does not only report; it records which findings it can fix, as a set of repair keys (currently `format` — the frame range and format — and `anchors` — missing render anchors).
+
+- On a **hard error** with a repair available, the dialog's confirm button reads **Fix It** and names what it will change.
+- On a **soft mismatch**, the repair is offered as a ticked checkbox alongside the warning.
+- After repairing, the plugin **re-runs validation** rather than assuming the fix took. A repair that silently failed must not wave the publish through.
 
 ## UI Header Logic
 
